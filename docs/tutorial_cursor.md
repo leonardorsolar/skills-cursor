@@ -119,6 +119,34 @@ Digite / seguido do nome da skill no chat para executá-la (por exemplo, /clean-
 
 /clean-code-jumpad refatore o arquivo @carrinho-compras.ts 
 
+## Você também pode referenciar com `@`: @clean-code revisa esse arquivo
+O `@` no Cursor serve para referenciar arquivos/pastas como contexto. Como as skills são arquivos, você pode arrastar o `SKILL.md` diretamente para o chat com `@`.
+---
+
+## Como o Cursor aciona uma skill
+
+O agente lê o campo `description` de cada `SKILL.md` e decide sozinho quando aplicar, baseado no que você escreve no chat.
+
+**Exemplo:**
+```bash
+---
+name: clean-code
+description: Pragmatic coding standards. Use when writing, reviewing, or refactoring code.
+---
+Descrição: Padrões de codificação pragmáticos. Use ao escrever, revisar ou refatorar código.
+```
+
+Se você escrever: *"refatora essa função"* → o agente reconhece que bate com a descrição e carrega a skill automaticamente.
+
+modo plan para testar
+```bash
+refatore esta classe @carrinho-compras.ts 
+```
+
+---
+
+No Cursor, o que determina se a skill será usada é a **qualidade do campo `description`** no frontmatter. Quanto mais específico e com mais palavras-chave de gatilho, mais preciso o acionamento automático.
+
 
 ## Como adiciono algo de melhoria na skill?
 ```
@@ -240,3 +268,96 @@ https://github.com/araguaci/cursor-skills?utm_source=chatgpt.com
 ## ai-agents-skills
 https://github.com/hoodini/ai-agents-skills
 google-workspace-cli 🆕	Google Workspace CLI (gws) — Drive, Gmail, Calendar, Sheets, Docs, Chat & more
+
+
+# Pacote Skills
+
+Lista completa do dia a dia agora fica:
+
+Planejar     →  brainstorming 
+Codar seguro →  backend-security-coder + clean-code
+Testar       →  unit-testing-test-generate 
+Debugar      →  find-bugs + systematic-debugging
+Revisar      →  code-reviewer + code-review-checklist
+Documentar   →  docs-architect
+Manter       →  code-refactoring-tech-debt + kaizen
+
+
+### Skills de Planejamento
+Planejamento antes de codar — brainstorming + plan-writing
+A skill que mais economiza tempo — evita retrabalho planejando antes de escrever uma linha.
+brainstorming	Usar antes de qualquer feature, componente ou mudança arquitetural — transforma ideia vaga em spec validada
+@brainstorming me ajuda a desenhar o fluxo de autenticação
+
+### Skills de Documentação
+docs-architect → Gera documentação técnica completa a partir de uma codebase existente
+@docs-architect documenta esse projeto para mim
+
+### Skills de Detecção de Bugs
+find-bug → Varre mudanças do branch atual em busca de bugs, vulnerabilidades e problemas de qualidade
+"Tem um bug no meu código, me ajuda a achar" → find-bugs
+debugger → Especialista em erros, falhas de testes e comportamentos inesperados
+systematic-debugging → Metodologia sistemática antes de propor qualquer fix
+"Meu teste está falhando" → systematic-debugging + debugger
+"Código lento ou comportamento estranho" → debugging-strategies
+fix-review	→ Verifica se um fix realmente resolveu o problema sem introduzir novos bugs
+"Corrigi um bug, quero validar" → fix-review
+
+### Skills de Testes Unitários
+unit-testing-test-generate	Gera testes unitários completos em qualquer linguagem, com foco em cobertura e edge 
+"Gera testes unitários para esse arquivo" → unit-testing-test-generate
+test-fixing	Roda os testes, agrupa os erros e corrige todos os testes falhando
+Meus testes estão falhando" → test-fixing
+
+### Skills para Refatoração Profunda
+A mais poderosa — varredura completa da codebase:
+production-code-audit — Faz deep-scan linha por linha de toda a codebase, entende arquitetura e padrões, e transforma o código em qualidade enterprise/corporativa de forma autônoma.
+Refatoração cirúrgica e controlada:
+code-refactoring-refactor-clean Especialista em SOLID, clean code e design patterns. Propõe plano incremental de refatoração, aplica em fatias pequenas e verifica que o comportamento não muda.
+Recomendação:
+Projeto desorganizado, precisa virar produção → production-code-audit
+Refatoração controlada, com revisão a cada passo → code-refactoring-refactor-clean
+Depois da refatoração, prevenir regressão → code-refactoring-tech-debt + clean-code
+
+### Skills para Code Review
+code-reviewer	Review completo com análise de segurança, performance, confiabilidade e qualidade — nível elite
+code-review-checklist	Checklist estruturado cobrindo funcionalidade, segurança, performance e manutenibilidade
+requesting-code-review	Garante que o trabalho está pronto para review antes de abrir PR
+
+1. Code Review — code-reviewer + code-review-checklist
+É a skill mais usada em qualquer time. Acontece todo dia antes de qualquer merge.
+@code-reviewer revisa esse PR antes de eu mergear
+
+### Skills para Evitar/Eliminar Dívida Técnica
+
+code-refactoring-tech-debt → Especialista em identificar, quantificar e priorizar dívida técnica — gera plano de ação
+codebase-cleanup-tech-debt → Mesmo foco, versão voltada para limpeza geral da codebase
+
+Prevenir dívida no dia a dia
+clean-code	Padrões pragmáticos de código limpo — sem over-engineering, sem comentários desnecessários
+kaizen	Melhoria contínua, error proofing e padronização — mentalidade preventiva
+architect-review	Revisa código e design para integridade arquitetural antes de acumular débito
+architecture-decision-records	Documenta decisões técnicas (ADRs) para evitar que más decisões se repitam
+
+Pagar dívida existente
+codebase-cleanup-refactor-clean	Refatora aplicando SOLID e clean code
+codebase-cleanup-tech-debt	Mesmo foco, versão voltada para limpeza geral da codebase
+
+Fluxo recomendado
+1. Diagnosticar  →  code-refactoring-tech-debt
+2. Refatorar     →  codebase-cleanup-refactor-clean
+3. Prevenir      →  clean-code + kaizen
+4. Documentar    →  architecture-decision-records
+
+
+### Skills para Segurança Web
+top-web-vulnerabilities	Referência completa OWASP-aligned — definições, causas, impactos e mitigações das 100+ vulnerabilidades mais comuns
+security-auditor	Auditor completo — DevSecOps, threat modeling, OWASP, OAuth2/OIDC, compliance
+cc-skill-security-review	Checklist de segurança ao adicionar auth, inputs, secrets, endpoints ou pagamentos
+backend-security-coder	Práticas seguras no backend — validação de input, autenticação, segurança de API
+frontend-security-coder	Prevenção de XSS, sanitização de output, padrões client-side
+
+Fluxo recomendado por objetivo:
+Desenvolver seguro    →  backend-security-coder + frontend-security-coder
+Auditar código        →  security-auditor + cc-skill-security-review
+Entender riscos       →  top-web-vulnerabilities + vulnerability-scanner
