@@ -6,8 +6,6 @@ As habilidades são importantes pois dizem ao agente o que fazer e o que não fa
 São arquivos que ensinam o agente a executar tarefas específicas
 https://cursor.com/pt-BR/docs/skills#o-que-so-skills
 
-Agentes podem fazer muitas coisas =>  é importante limitar o que eles fazem e orientar para atingir uma meta específica.
-
 Objetivo aqui: fazem o Cursor programar muito melhor que o padrão.
 
 
@@ -30,7 +28,7 @@ Dentro do seu projeto, vai ser criado a estrutura:
 
 # 2️⃣ Criando o arquivo da Skill
 
-## Formato:
+## Formato geral:
 
 Normalmente eram 8 seções:
 Nome da habilidade*
@@ -42,7 +40,7 @@ Notas
 configurações
 Validações
 
-Formato:
+## Formato expecífico do cursor:
 https://cursor.com/pt-BR/docs/skills#incluindo-scripts-em-skills
 
 ---
@@ -139,11 +137,11 @@ Descrição: Padrões de codificação pragmáticos. Use ao escrever, revisar ou
 Se você escrever: *"refatora essa função"* → o agente reconhece que bate com a descrição e carrega a skill automaticamente.
 
 modo plan para testar
-```bash
+```bash 
 refatore esta classe @carrinho-compras.ts 
 ```
 
----
+---teste
 
 No Cursor, o que determina se a skill será usada é a **qualidade do campo `description`** no frontmatter. Quanto mais específico e com mais palavras-chave de gatilho, mais preciso o acionamento automático.
 
