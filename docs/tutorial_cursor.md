@@ -309,6 +309,11 @@ unit-testing-test-generate	Gera testes unitários completos em qualquer linguage
 test-fixing	Roda os testes, agrupa os erros e corrige todos os testes falhando
 Meus testes estão falhando" → test-fixing
 
+### Skills de Testes End-to-End (validação em execução)
+e2e-testing-patterns	Playwright e Cypress — suites E2E confiáveis, corrige testes flaky
+playwright-skill	Automação completa de browser — testa páginas, forms, login flows, responsive, screenshots
+test-automator	Estratégias completas de automação com self-healing tests e integração CI/CD
+
 ### Skills para Refatoração Profunda
 A mais poderosa — varredura completa da codebase:
 production-code-audit — Faz deep-scan linha por linha de toda a codebase, entende arquitetura e padrões, e transforma o código em qualidade enterprise/corporativa de forma autônoma.
@@ -323,6 +328,7 @@ Depois da refatoração, prevenir regressão → code-refactoring-tech-debt + cl
 code-reviewer	Review completo com análise de segurança, performance, confiabilidade e qualidade — nível elite
 code-review-checklist	Checklist estruturado cobrindo funcionalidade, segurança, performance e manutenibilidade
 requesting-code-review	Garante que o trabalho está pronto para review antes de abrir PR
+lint-and-validate	Linting automático, análise estática e verificação de tipos após cada modificação — usar a
 
 1. Code Review — code-reviewer + code-review-checklist
 É a skill mais usada em qualquer time. Acontece todo dia antes de qualquer merge.
